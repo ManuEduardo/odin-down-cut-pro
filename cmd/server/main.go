@@ -19,6 +19,15 @@ func main() {
 		log.Fatalf("❌ Error configurando yt-dlp: %v", err)
 	}
 
+	// Verificar e instalar FFmpeg si es necesario
+	utils.LogInfo("Verificando FFmpeg...")
+	if err := downloader.CheckAndInstallFFmpeg(); err != nil {
+		utils.LogInfo("⚠️  Advertencia FFmpeg: " + err.Error())
+		utils.LogInfo("🔧 La fragmentación de videos no estará disponible")
+	} else {
+		utils.LogInfo("✅ FFmpeg verificado correctamente")
+	}
+
 	// Crear directorios necesarios
 	createDirectories()
 
@@ -33,12 +42,14 @@ func main() {
 	mux.HandleFunc("/download-video", handlers.DownloadVideo)
 	mux.HandleFunc("/download-playlist", handlers.DownloadPlaylist)
 	mux.HandleFunc("/process-file", handlers.ProcessFile)
+	mux.HandleFunc("/fragment-video", handlers.FragmentVideo) // Nueva ruta para fragmentar videos
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	utils.LogInfo("✅ Todas las dependencias están listas")
 	log.Println("🚀 Servidor iniciado en http://localhost:8080")
 	log.Println("📁 Videos se guardarán en: ./videos/")
 	log.Println("📂 Playlists se guardarán en: ./playlists/")
+	log.Println("✂️  Fragmentos se guardarán en: ./fragments/")
 	log.Fatal(http.ListenAndServe(":8080", mux))
 }
 
@@ -49,6 +60,7 @@ func printBanner() {
 ║                                                          ║
 ║    🎥 YOUTUBE DOWNLOADER GO                              ║
 ║    📺 Descargador de videos y playlists                 ║
+║    ✂️  Fragmentador de videos                            ║
 ║    ⚡ Con barra de progreso en tiempo real               ║
 ║                                                          ║
 ╚══════════════════════════════════════════════════════════╝
@@ -58,7 +70,7 @@ func printBanner() {
 
 // createDirectories crea los directorios necesarios para las descargas
 func createDirectories() {
-	dirs := []string{"videos", "playlists", "temp", "bin"}
+	dirs := []string{"videos", "playlists", "temp", "bin", "fragments"}
 
 	for _, dir := range dirs {
 		if err := os.MkdirAll(dir, 0755); err != nil {

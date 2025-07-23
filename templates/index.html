@@ -3,164 +3,269 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🎬 Descargador de YouTube</title>
+    <title>🎬 YouTube Downloader Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      
+      .glass-effect {
+        backdrop-filter: blur(16px) saturate(180%);
+        background-color: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.125);
+      }
+      
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+      
       .loading {
         display: none;
       }
       .loading.active {
         display: flex;
       }
+      
       .spinner {
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #3498db;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
         border-radius: 50%;
-        width: 24px;
-        height: 24px;
+        width: 32px;
+        height: 32px;
         animation: spin 1s linear infinite;
       }
+      
       @keyframes spin {
-        0% {
-          transform: rotate(0deg);
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .pulse-animation {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .5; }
+      }
+      
+      .slide-in {
+        animation: slideIn 0.5s ease-out;
+      }
+      
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
         }
-        100% {
-          transform: rotate(360deg);
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+      
+      .feature-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid rgba(226, 232, 240, 0.8);
       }
     </style>
   </head>
-  <body class="bg-gray-100 min-h-screen">
-    <div class="container mx-auto px-4 py-8">
-      <!-- Header -->
-      <div class="text-center mb-8">
-        <h1 class="text-4xl font-bold text-gray-800 mb-2">
-          🎬 Descargador de YouTube
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Header con gradiente -->
+    <div class="gradient-bg text-white py-12 px-4">
+      <div class="container mx-auto text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4 tracking-tight">
+          🎬 YouTube Downloader <span class="text-yellow-300">Pro</span>
         </h1>
-        <p class="text-gray-600">
-          Descarga videos, audio y playlists de YouTube de forma fácil
+        <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+          Descarga videos, audio, playlists y fragmenta contenido de YouTube con tecnología avanzada
         </p>
-      </div>
-
-      <!-- Opciones de descarga -->
-      <div
-        class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
-      >
-        <!-- Video individual -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-          <div class="text-center mb-4">
-            <div class="text-3xl mb-2">📹</div>
-            <h3 class="text-lg font-semibold text-gray-800">
-              Video Individual
-            </h3>
+        <div class="mt-8 flex justify-center space-x-6 text-sm">
+          <div class="flex items-center space-x-2">
+            <div class="w-2 h-2 bg-green-400 rounded-full pulse-animation"></div>
+            <span>Alta calidad</span>
           </div>
-          <button
-            onclick="showModal('video-modal')"
-            class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded transition duration-200"
-          >
-            Descargar Video
-          </button>
-        </div>
-
-        <!-- Audio individual -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-          <div class="text-center mb-4">
-            <div class="text-3xl mb-2">🎵</div>
-            <h3 class="text-lg font-semibold text-gray-800">
-              Audio Individual
-            </h3>
+          <div class="flex items-center space-x-2">
+            <div class="w-2 h-2 bg-green-400 rounded-full pulse-animation"></div>
+            <span>Procesamiento rápido</span>
           </div>
-          <button
-            onclick="showModal('audio-modal')"
-            class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded transition duration-200"
-          >
-            Descargar Audio
-          </button>
-        </div>
-
-        <!-- Playlist -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-          <div class="text-center mb-4">
-            <div class="text-3xl mb-2">📋</div>
-            <h3 class="text-lg font-semibold text-gray-800">Playlist</h3>
+          <div class="flex items-center space-x-2">
+            <div class="w-2 h-2 bg-green-400 rounded-full pulse-animation"></div>
+            <span>Fragmentación inteligente</span>
           </div>
-          <button
-            onclick="showModal('playlist-modal')"
-            class="w-full bg-purple-500 hover:bg-purple-600 text-white font-medium py-2 px-4 rounded transition duration-200"
-          >
-            Descargar Playlist
-          </button>
-        </div>
-
-        <!-- Archivo URLs -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-          <div class="text-center mb-4">
-            <div class="text-3xl mb-2">📁</div>
-            <h3 class="text-lg font-semibold text-gray-800">Archivo URLs</h3>
-          </div>
-          <button
-            onclick="showModal('file-modal')"
-            class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded transition duration-200"
-          >
-            Procesar Archivo
-          </button>
-        </div>
-      </div>
-
-      <!-- Área de resultados -->
-      <div
-        id="results"
-        class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 hidden"
-      >
-        <h3 class="text-lg font-semibold mb-4">Resultado:</h3>
-        <div id="result-content" class="text-gray-700"></div>
-      </div>
-
-      <!-- Loading -->
-      <div
-        id="loading"
-        class="loading fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50"
-      >
-        <div class="bg-white rounded-lg p-8 text-center">
-          <div class="spinner mx-auto mb-4"></div>
-          <p class="text-gray-700">Procesando... Por favor espera</p>
         </div>
       </div>
     </div>
 
-    <!-- Modales -->
+    <div class="container mx-auto px-4 py-12">
+      <!-- Grid de opciones mejorado -->
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        
+        <!-- Video individual -->
+        <div class="feature-card rounded-2xl shadow-lg p-8 card-hover">
+          <div class="text-center">
+            <div class="text-5xl mb-4 transform hover:scale-110 transition-transform duration-300">📹</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Video Individual</h3>
+            <p class="text-gray-600 text-sm mb-6">Descarga videos en alta calidad</p>
+            <button
+              onclick="showModal('video-modal')"
+              class="w-full btn-primary text-white font-semibold py-3 px-6 rounded-xl shadow-lg"
+            >
+              Descargar Video
+            </button>
+          </div>
+        </div>
+
+        <!-- Audio individual -->
+        <div class="feature-card rounded-2xl shadow-lg p-8 card-hover">
+          <div class="text-center">
+            <div class="text-5xl mb-4 transform hover:scale-110 transition-transform duration-300">🎵</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Audio Individual</h3>
+            <p class="text-gray-600 text-sm mb-6">Extrae solo el audio en MP3</p>
+            <button
+              onclick="showModal('audio-modal')"
+              class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              Descargar Audio
+            </button>
+          </div>
+        </div>
+
+        <!-- Playlist -->
+        <div class="feature-card rounded-2xl shadow-lg p-8 card-hover">
+          <div class="text-center">
+            <div class="text-5xl mb-4 transform hover:scale-110 transition-transform duration-300">📋</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Playlist</h3>
+            <p class="text-gray-600 text-sm mb-6">Descarga listas completas</p>
+            <button
+              onclick="showModal('playlist-modal')"
+              class="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              Descargar Playlist
+            </button>
+          </div>
+        </div>
+
+        <!-- Archivo URLs -->
+        <div class="feature-card rounded-2xl shadow-lg p-8 card-hover">
+          <div class="text-center">
+            <div class="text-5xl mb-4 transform hover:scale-110 transition-transform duration-300">📁</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Archivo URLs</h3>
+            <p class="text-gray-600 text-sm mb-6">Procesa archivos masivos</p>
+            <button
+              onclick="showModal('file-modal')"
+              class="w-full bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              Procesar Archivo
+            </button>
+          </div>
+        </div>
+
+        <!-- Fragmentar Video - NUEVA FUNCIONALIDAD -->
+        <div class="feature-card rounded-2xl shadow-lg p-8 card-hover border-2 border-red-200">
+          <div class="text-center">
+            <div class="text-5xl mb-4 transform hover:scale-110 transition-transform duration-300">✂️</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Fragmentar Video</h3>
+            <p class="text-gray-600 text-sm mb-6">Divide videos en segmentos</p>
+            <button
+              onclick="showModal('fragment-modal')"
+              class="w-full bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              Fragmentar Video
+            </button>
+            <div class="mt-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                ✨ Nuevo
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área de resultados mejorada -->
+      <div id="results" class="max-w-4xl mx-auto glass-effect rounded-2xl shadow-xl p-8 hidden slide-in">
+        <div class="flex items-center mb-6">
+          <div class="flex-shrink-0">
+            <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="ml-4">
+            <h3 class="text-2xl font-bold text-gray-900">Resultado del Procesamiento</h3>
+            <p class="text-gray-600">Estado de la operación</p>
+          </div>
+        </div>
+        <div id="result-content" class="text-lg font-medium"></div>
+      </div>
+
+      <!-- Loading mejorado -->
+      <div id="loading" class="loading fixed inset-0 bg-black bg-opacity-60 items-center justify-center z-50">
+        <div class="glass-effect rounded-2xl p-12 text-center max-w-md mx-4">
+          <div class="spinner mx-auto mb-6"></div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Procesando contenido</h3>
+          <p class="text-gray-600">Por favor espera mientras procesamos tu solicitud...</p>
+          <div class="mt-6 w-full bg-gray-200 rounded-full h-1">
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-1 rounded-full pulse-animation" style="width: 70%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modales mejorados -->
 
     <!-- Modal Video Individual -->
-    <div
-      id="video-modal"
-      class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40"
-    >
-      <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-        <h3 class="text-xl font-semibold mb-4">Descargar Video Individual</h3>
+    <div id="video-modal" class="modal fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-40">
+      <div class="glass-effect rounded-2xl p-8 max-w-lg w-full mx-4 slide-in">
+        <div class="flex items-center mb-6">
+          <div class="text-3xl mr-4">📹</div>
+          <h3 class="text-2xl font-bold text-gray-800">Descargar Video Individual</h3>
+        </div>
         <form onsubmit="downloadVideo(event)">
-          <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >URL de YouTube:</label
-            >
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">URL de YouTube:</label>
             <input
               type="url"
               id="video-url"
               required
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
               placeholder="https://youtube.com/watch?v=..."
             />
           </div>
-          <div class="flex space-x-3">
+          <div class="flex space-x-4">
             <button
               type="submit"
-              class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 btn-primary text-white font-semibold py-3 px-6 rounded-xl shadow-lg"
             >
-              Descargar
+              Descargar Ahora
             </button>
             <button
               type="button"
               onclick="hideModal('video-modal')"
-              class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300"
             >
               Cancelar
             </button>
@@ -170,36 +275,34 @@
     </div>
 
     <!-- Modal Audio Individual -->
-    <div
-      id="audio-modal"
-      class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40"
-    >
-      <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-        <h3 class="text-xl font-semibold mb-4">Descargar Audio Individual</h3>
+    <div id="audio-modal" class="modal fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-40">
+      <div class="glass-effect rounded-2xl p-8 max-w-lg w-full mx-4 slide-in">
+        <div class="flex items-center mb-6">
+          <div class="text-3xl mr-4">🎵</div>
+          <h3 class="text-2xl font-bold text-gray-800">Descargar Audio Individual</h3>
+        </div>
         <form onsubmit="downloadAudio(event)">
-          <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >URL de YouTube:</label
-            >
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">URL de YouTube:</label>
             <input
               type="url"
               id="audio-url"
               required
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300"
               placeholder="https://youtube.com/watch?v=..."
             />
           </div>
-          <div class="flex space-x-3">
+          <div class="flex space-x-4">
             <button
               type="submit"
-              class="flex-1 bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300"
             >
-              Descargar
+              Descargar Audio
             </button>
             <button
               type="button"
               onclick="hideModal('audio-modal')"
-              class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300"
             >
               Cancelar
             </button>
@@ -209,48 +312,44 @@
     </div>
 
     <!-- Modal Playlist -->
-    <div
-      id="playlist-modal"
-      class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40"
-    >
-      <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-        <h3 class="text-xl font-semibold mb-4">Descargar Playlist</h3>
+    <div id="playlist-modal" class="modal fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-40">
+      <div class="glass-effect rounded-2xl p-8 max-w-lg w-full mx-4 slide-in">
+        <div class="flex items-center mb-6">
+          <div class="text-3xl mr-4">📋</div>
+          <h3 class="text-2xl font-bold text-gray-800">Descargar Playlist</h3>
+        </div>
         <form onsubmit="downloadPlaylist(event)">
-          <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >URL de Playlist:</label
-            >
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">URL de Playlist:</label>
             <input
               type="url"
               id="playlist-url"
               required
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300"
               placeholder="https://youtube.com/playlist?list=..."
             />
           </div>
-          <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >Tipo de descarga:</label
-            >
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">Tipo de descarga:</label>
             <select
               id="playlist-mode"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300"
             >
-              <option value="video">Videos completos</option>
-              <option value="audio">Solo audio (MP3)</option>
+              <option value="video">📹 Videos completos</option>
+              <option value="audio">🎵 Solo audio (MP3)</option>
             </select>
           </div>
-          <div class="flex space-x-3">
+          <div class="flex space-x-4">
             <button
               type="submit"
-              class="flex-1 bg-purple-500 hover:bg-purple-600 text-white font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300"
             >
-              Descargar
+              Descargar Playlist
             </button>
             <button
               type="button"
               onclick="hideModal('playlist-modal')"
-              class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300"
             >
               Cancelar
             </button>
@@ -260,48 +359,108 @@
     </div>
 
     <!-- Modal Archivo URLs -->
-    <div
-      id="file-modal"
-      class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40"
-    >
-      <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-        <h3 class="text-xl font-semibold mb-4">Procesar Archivo con URLs</h3>
+    <div id="file-modal" class="modal fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-40">
+      <div class="glass-effect rounded-2xl p-8 max-w-lg w-full mx-4 slide-in">
+        <div class="flex items-center mb-6">
+          <div class="text-3xl mr-4">📁</div>
+          <h3 class="text-2xl font-bold text-gray-800">Procesar Archivo con URLs</h3>
+        </div>
         <form onsubmit="processFile(event)">
-          <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >Archivo (CSV o TXT):</label
-            >
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">Archivo (CSV o TXT):</label>
             <input
               type="file"
               id="file-input"
               accept=".csv,.txt"
               required
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300"
             />
           </div>
-          <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >Tipo de descarga:</label
-            >
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">Tipo de descarga:</label>
             <select
               id="file-mode"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300"
             >
-              <option value="video">Videos completos</option>
-              <option value="audio">Solo audio (MP3)</option>
+              <option value="video">📹 Videos completos</option>
+              <option value="audio">🎵 Solo audio (MP3)</option>
             </select>
           </div>
-          <div class="flex space-x-3">
+          <div class="flex space-x-4">
             <button
               type="submit"
-              class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300"
             >
-              Procesar
+              Procesar Archivo
             </button>
             <button
               type="button"
               onclick="hideModal('file-modal')"
-              class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded transition duration-200"
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Fragmentar Video - NUEVO -->
+    <div id="fragment-modal" class="modal fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-40">
+      <div class="glass-effect rounded-2xl p-8 max-w-lg w-full mx-4 slide-in">
+        <div class="flex items-center mb-6">
+          <div class="text-3xl mr-4">✂️</div>
+          <div>
+            <h3 class="text-2xl font-bold text-gray-800">Fragmentar Video</h3>
+            <p class="text-sm text-gray-600 mt-1">Divide tu video en segmentos más pequeños</p>
+          </div>
+        </div>
+        <form onsubmit="fragmentVideo(event)">
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">
+              Archivo de Video:
+              <span class="text-xs font-normal text-gray-500">(MP4, AVI, MKV, MOV, etc.)</span>
+            </label>
+            <input
+              type="file"
+              id="fragment-file"
+              accept="video/*,.mp4,.avi,.mkv,.mov,.wmv,.flv,.webm,.m4v,.3gp,.mpg,.mpeg"
+              required
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
+            />
+          </div>
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-700 mb-3">
+              Duración máxima por fragmento (minutos):
+            </label>
+            <div class="relative">
+              <input
+                type="number"
+                id="fragment-duration"
+                min="1"
+                max="120"
+                value="10"
+                required
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
+                placeholder="10"
+              />
+              <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                <span class="text-gray-500 text-sm">min</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Los fragmentos se guardarán en la carpeta 'fragments'</p>
+          </div>
+          <div class="flex space-x-4">
+            <button
+              type="submit"
+              class="flex-1 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-300"
+            >
+              ✂️ Fragmentar Video
+            </button>
+            <button
+              type="button"
+              onclick="hideModal('fragment-modal')"
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300"
             >
               Cancelar
             </button>
@@ -315,19 +474,23 @@
       function showModal(modalId) {
         document.getElementById(modalId).classList.remove("hidden");
         document.getElementById(modalId).classList.add("flex");
+        document.body.style.overflow = 'hidden';
       }
 
       function hideModal(modalId) {
         document.getElementById(modalId).classList.add("hidden");
         document.getElementById(modalId).classList.remove("flex");
+        document.body.style.overflow = 'auto';
       }
 
       function showLoading() {
         document.getElementById("loading").classList.add("active");
+        document.body.style.overflow = 'hidden';
       }
 
       function hideLoading() {
         document.getElementById("loading").classList.remove("active");
+        document.body.style.overflow = 'auto';
       }
 
       function showResult(message, isError = false) {
@@ -335,11 +498,19 @@
         const contentDiv = document.getElementById("result-content");
 
         contentDiv.innerHTML = message;
-        contentDiv.className = isError ? "text-red-600" : "text-green-600";
+        contentDiv.className = isError 
+          ? "text-red-600 bg-red-50 p-4 rounded-xl border border-red-200" 
+          : "text-green-600 bg-green-50 p-4 rounded-xl border border-green-200";
+        
         resultsDiv.classList.remove("hidden");
-
-        // Scroll to results
         resultsDiv.scrollIntoView({ behavior: "smooth" });
+
+        // Auto-hide after 10 seconds for success messages
+        if (!isError) {
+          setTimeout(() => {
+            resultsDiv.classList.add("hidden");
+          }, 10000);
+        }
       }
 
       // Descargar video individual
@@ -353,23 +524,22 @@
         try {
           const response = await fetch("/download-video", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ url: url, tipo: "video" }),
           });
 
           const result = await response.json();
 
           if (response.ok) {
-            showResult(`✅ Video descargado exitosamente: ${result.message}`);
+            showResult(`✅ <strong>Video descargado exitosamente</strong><br><span class="text-sm">${result.message}</span>`);
           } else {
-            showResult(`❌ Error: ${result.detail}`, true);
+            showResult(`❌ <strong>Error al descargar video</strong><br><span class="text-sm">${result.detail}</span>`, true);
           }
         } catch (error) {
-          showResult(`❌ Error de conexión: ${error.message}`, true);
+          showResult(`❌ <strong>Error de conexión</strong><br><span class="text-sm">${error.message}</span>`, true);
         } finally {
           hideLoading();
+          document.getElementById("video-url").value = "";
         }
       }
 
@@ -384,23 +554,22 @@
         try {
           const response = await fetch("/download-video", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ url: url, tipo: "audio" }),
           });
 
           const result = await response.json();
 
           if (response.ok) {
-            showResult(`✅ Audio descargado exitosamente: ${result.message}`);
+            showResult(`✅ <strong>Audio descargado exitosamente</strong><br><span class="text-sm">${result.message}</span>`);
           } else {
-            showResult(`❌ Error: ${result.detail}`, true);
+            showResult(`❌ <strong>Error al descargar audio</strong><br><span class="text-sm">${result.detail}</span>`, true);
           }
         } catch (error) {
-          showResult(`❌ Error de conexión: ${error.message}`, true);
+          showResult(`❌ <strong>Error de conexión</strong><br><span class="text-sm">${error.message}</span>`, true);
         } finally {
           hideLoading();
+          document.getElementById("audio-url").value = "";
         }
       }
 
@@ -416,23 +585,22 @@
         try {
           const response = await fetch("/download-playlist", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ url: url, modo: modo }),
           });
 
           const result = await response.json();
 
           if (response.ok) {
-            showResult(`✅ Playlist procesada exitosamente: ${result.message}`);
+            showResult(`✅ <strong>Playlist procesada exitosamente</strong><br><span class="text-sm">${result.message}</span>`);
           } else {
-            showResult(`❌ Error: ${result.detail}`, true);
+            showResult(`❌ <strong>Error al procesar playlist</strong><br><span class="text-sm">${result.detail}</span>`, true);
           }
         } catch (error) {
-          showResult(`❌ Error de conexión: ${error.message}`, true);
+          showResult(`❌ <strong>Error de conexión</strong><br><span class="text-sm">${error.message}</span>`, true);
         } finally {
           hideLoading();
+          document.getElementById("playlist-url").value = "";
         }
       }
 
@@ -443,7 +611,7 @@
         const modo = document.getElementById("file-mode").value;
 
         if (!fileInput.files[0]) {
-          showResult("❌ Por favor selecciona un archivo", true);
+          showResult("❌ <strong>Error</strong><br><span class='text-sm'>Por favor selecciona un archivo</span>", true);
           return;
         }
 
@@ -463,14 +631,60 @@
           const result = await response.json();
 
           if (response.ok) {
-            showResult(`✅ Archivo procesado exitosamente: ${result.message}`);
+            showResult(`✅ <strong>Archivo procesado exitosamente</strong><br><span class="text-sm">${result.message}</span>`);
           } else {
-            showResult(`❌ Error: ${result.detail}`, true);
+            showResult(`❌ <strong>Error al procesar archivo</strong><br><span class="text-sm">${result.detail}</span>`, true);
           }
         } catch (error) {
-          showResult(`❌ Error de conexión: ${error.message}`, true);
+          showResult(`❌ <strong>Error de conexión</strong><br><span class="text-sm">${error.message}</span>`, true);
         } finally {
           hideLoading();
+          document.getElementById("file-input").value = "";
+        }
+      }
+
+      // Fragmentar video - NUEVA FUNCIÓN
+      async function fragmentVideo(event) {
+        event.preventDefault();
+        const fileInput = document.getElementById("fragment-file");
+        const duration = document.getElementById("fragment-duration").value;
+
+        if (!fileInput.files[0]) {
+          showResult("❌ <strong>Error</strong><br><span class='text-sm'>Por favor selecciona un archivo de video</span>", true);
+          return;
+        }
+
+        if (!duration || duration < 1 || duration > 120) {
+          showResult("❌ <strong>Error</strong><br><span class='text-sm'>La duración debe ser entre 1 y 120 minutos</span>", true);
+          return;
+        }
+
+        hideModal("fragment-modal");
+        showLoading();
+
+        try {
+          const formData = new FormData();
+          formData.append("video", fileInput.files[0]);
+          formData.append("maxDuration", duration);
+
+          const response = await fetch("/fragment-video", {
+            method: "POST",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showResult(`✅ <strong>Video fragmentado exitosamente</strong><br><span class="text-sm">${result.message}</span>`);
+          } else {
+            showResult(`❌ <strong>Error al fragmentar video</strong><br><span class="text-sm">${result.error || result.message}</span>`, true);
+          }
+        } catch (error) {
+          showResult(`❌ <strong>Error de conexión</strong><br><span class="text-sm">${error.message}</span>`, true);
+        } finally {
+          hideLoading();
+          document.getElementById("fragment-file").value = "";
+          document.getElementById("fragment-duration").value = "10";
         }
       }
 
@@ -480,6 +694,78 @@
           if (e.target === modal) {
             hideModal(modal.id);
           }
+        });
+      });
+
+      // Cerrar modales con tecla Escape
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal").forEach((modal) => {
+            if (!modal.classList.contains("hidden")) {
+              hideModal(modal.id);
+            }
+          });
+        }
+      });
+
+      // Validación en tiempo real para el campo de duración
+      document.getElementById("fragment-duration").addEventListener("input", function(e) {
+        const value = parseInt(e.target.value);
+        const input = e.target;
+        
+        if (value < 1 || value > 120) {
+          input.classList.add("border-red-500", "focus:ring-red-500");
+          input.classList.remove("border-gray-200", "focus:ring-red-500");
+        } else {
+          input.classList.remove("border-red-500", "focus:ring-red-500");
+          input.classList.add("border-gray-200", "focus:ring-red-500");
+        }
+      });
+
+      // Mostrar preview del archivo seleccionado
+      document.getElementById("fragment-file").addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const fileSize = (file.size / (1024 * 1024)).toFixed(2);
+          const fileName = file.name;
+          
+          // Crear o actualizar el preview
+          let preview = document.getElementById("file-preview");
+          if (!preview) {
+            preview = document.createElement("div");
+            preview.id = "file-preview";
+            preview.className = "mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg";
+            e.target.parentNode.appendChild(preview);
+          }
+          
+          preview.innerHTML = `
+            <div class="flex items-center space-x-3">
+              <div class="flex-shrink-0">
+                <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-blue-900 truncate">${fileName}</p>
+                <p class="text-xs text-blue-600">${fileSize} MB</p>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      // Animación de entrada para las tarjetas
+      document.addEventListener("DOMContentLoaded", function() {
+        const cards = document.querySelectorAll(".card-hover");
+        cards.forEach((card, index) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          
+          setTimeout(() => {
+            card.style.transition = "all 0.6s ease-out";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          }, index * 100);
         });
       });
     </script>
