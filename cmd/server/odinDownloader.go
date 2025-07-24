@@ -58,8 +58,8 @@ func printBanner() {
 	banner := `
 ╔══════════════════════════════════════════════════════════╗
 ║                                                          ║
-║    🎥 YOUTUBE DOWNLOADER GO                              ║
-║    📺 Descargador de videos y playlists                 ║
+║    🎥 ODIN DOWNLOADER GO                                 ║
+║    📺 Descargador de videos y playlists                  ║
 ║    ✂️  Fragmentador de videos                            ║
 ║    ⚡ Con barra de progreso en tiempo real               ║
 ║                                                          ║
